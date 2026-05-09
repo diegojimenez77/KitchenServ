@@ -36,7 +36,8 @@ jobs:
           set -e
           mkdir -p _site
           if [ -f .nojekyll ]; then cp .nojekyll _site/; else touch _site/.nojekyll; fi
-          for f in *.html; do [ -f "$f" ] && cp "$f" _site/; done
+          shopt -s nullglob
+          for f in *.html; do cp "$f" _site/; done
           cp -r css js _site/
           if [ -d Design ]; then cp -r Design _site/; fi
           if [ -d img ]; then cp -r img _site/; fi
