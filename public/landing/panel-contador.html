@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Finanzas | KitchenServ ERP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a class="site-header__brand" href="index.html" style="margin-bottom: var(--space-md);">
+        <img class="site-header__logo" alt="" src="../../Design/kitchenserv_logo/onlylogo.png" width="40" height="40" />
+        <span class="site-header__title">KitchenServ</span>
+      </a>
+      
+      <p class="label-sm" style="color: var(--color-on-surface-variant); margin-bottom: var(--space-xs);">MENÚ PRINCIPAL</p>
+      <nav class="panel-nav" aria-label="Módulos internos" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <a href="panel-administrador.html" style="padding: var(--space-xs);">Servicios</a>
+        <a href="admin-clientes.html" style="padding: var(--space-xs);">Clientes y ubicaciones</a>
+        <a href="admin-equipos.html" style="padding: var(--space-xs);">Equipos</a>
+        <a href="admin-inventario.html" style="padding: var(--space-xs);">Inventario</a>
+        <a href="panel-contador.html" style="font-weight: 600; color: var(--color-primary); padding: var(--space-xs); border-radius: var(--radius-sm); background: var(--color-primary-fixed);">Finanzas</a>
+        <a href="admin-nomina.html" style="padding: var(--space-xs);">Nómina</a>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <p class="body-sm" style="font-size: 12px; margin-bottom: var(--space-sm);">
+          Sesión: <br/><strong id="cont-email" style="word-break: break-all;">—</strong>
+        </p>
+        <button type="button" class="btn btn--secondary" id="btn-cont-logout" style="width: 100%;">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content" style="padding: var(--space-xl) var(--gutter); max-width: 1200px; width: 100%;">
+      <div class="form-page__toolbar" style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 class="heading-lg form-page__title">Finanzas y contabilidad</h1>
+        <button type="button" class="btn btn--secondary" id="btn-reload-fin">Actualizar listas</button>
+      </div>
+
+      <div id="fin-msg" class="registro-status" hidden></div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.1s;">
+          <h2 class="heading-md">Cargos del servicio</h2>
+          <p class="field-hint" style="margin-top: 0">
+            Elige un servicio reciente para ver cargos y pagos asociados; puedes pegar el UUID completo en los demás formularios si lo necesitas.
+          </p>
+          <form id="form-charges" class="form-grid form-grid--2" style="margin-top: var(--space-md);">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="ch-service">Servicio</label>
+              <select id="ch-service" required>
+                <option value="">— Cargando lista… —</option>
+              </select>
+            </div>
+            <div id="fin-service-summary" class="fin-service-summary" style="grid-column: 1 / -1" hidden></div>
+            <div class="field"><label for="ch-labor">Mano de obra</label><input id="ch-labor" type="number" step="any" value="0" /></div>
+            <div class="field"><label for="ch-parts">Refacciones</label><input id="ch-parts" type="number" step="any" value="0" /></div>
+            <div class="field"><label for="ch-extra">Extras</label><input id="ch-extra" type="number" step="any" value="0" /></div>
+            <div style="grid-column: 1 / -1; margin-top: var(--space-sm);"><button type="submit" class="btn btn--primary-fill">Guardar cargos</button></div>
+          </form>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.2s;">
+          <h2 class="heading-md">Pagos</h2>
+          <form id="form-payment" class="form-grid form-grid--2" style="margin-top: var(--space-md); align-items: end;">
+            <div class="field"><label for="pay-service">Servicio UUID (opcional)</label><input id="pay-service" /></div>
+            <div class="field"><label for="pay-amount">Monto</label><input id="pay-amount" type="number" step="any" required /></div>
+            <div class="field"><label for="pay-method">Método</label><input id="pay-method" placeholder="transferencia, efectivo…" /></div>
+            <div class="field"><label for="pay-status">Estado</label><input id="pay-status" value="recibido" /></div>
+            <div><button type="submit" class="btn btn--secondary" style="width: 100%;">Registrar pago</button></div>
+          </form>
+          <div class="erp-table-wrap" style="margin-top: var(--space-lg)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Monto</th>
+                  <th>Método</th>
+                  <th>Estado</th>
+                  <th>Servicio</th>
+                </tr>
+              </thead>
+              <tbody id="pay-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.3s;">
+          <h2 class="heading-md">Gastos</h2>
+          <form id="form-expense" class="form-grid form-grid--2" style="margin-top: var(--space-md); align-items: end;">
+            <div class="field"><label for="ex-desc">Descripción</label><input id="ex-desc" required /></div>
+            <div class="field"><label for="ex-amount">Monto</label><input id="ex-amount" type="number" step="any" required /></div>
+            <div class="field" style="grid-column: 1 / -1"><label for="ex-cat">Categoría</label><input id="ex-cat" /></div>
+            <div style="grid-column: 1 / -1"><button type="submit" class="btn btn--secondary">Registrar gasto</button></div>
+          </form>
+          <div class="erp-table-wrap" style="margin-top: var(--space-lg)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Monto</th>
+                  <th>Categoría</th>
+                  <th>Descripción</th>
+                </tr>
+              </thead>
+              <tbody id="exp-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.4s;">
+          <h2 class="heading-md">Facturas</h2>
+          <form id="form-invoice" class="form-grid form-grid--2" style="margin-top: var(--space-md); align-items: end;">
+            <div class="field"><label for="in-folio">Folio</label><input id="in-folio" required /></div>
+            <div class="field"><label for="in-total">Total</label><input id="in-total" type="number" step="any" required /></div>
+            <div class="field"><label for="in-tax">IVA / impuesto</label><input id="in-tax" type="number" step="any" value="0" /></div>
+            <div class="field"><label for="in-rfc">RFC cliente</label><input id="in-rfc" /></div>
+            <div class="field"><label for="in-service">Servicio UUID</label><input id="in-service" /></div>
+            <div class="field"><label for="in-status">Estado</label><input id="in-status" value="emitida" /></div>
+            <div style="grid-column: 1 / -1; margin-top: var(--space-sm);"><button type="submit" class="btn btn--secondary">Registrar factura</button></div>
+          </form>
+          <div class="erp-table-wrap" style="margin-top: var(--space-lg)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/main_contador.js"></script>
+  </body>
+</html>

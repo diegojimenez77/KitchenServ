@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitar Servicio | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt=""
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="form-page">
+      <div class="container">
+        <div class="form-page__toolbar">
+          <a class="form-back" href="index.html">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Volver al inicio
+          </a>
+          <h1 class="heading-xl form-page__title">Nueva Solicitud</h1>
+          <div class="form-session">
+            <span>Sesión: <strong>invitado</strong></span>
+            <span aria-hidden="true">·</span>
+            <a href="mis-solicitudes.html">Mis solicitudes</a>
+            <span aria-hidden="true">·</span>
+            <a href="#">Cerrar sesión</a>
+          </div>
+          <div
+            id="remote-save-status"
+            class="registro-status"
+            hidden
+            role="status"
+            aria-live="polite"
+          ></div>
+          <p id="geo-feedback" class="field-hint" hidden aria-live="polite"></p>
+          <div class="form-auth-banner">
+            <p>
+              No estás registrado, <a href="registro-cliente.html">regístrate como cliente</a>.
+            </p>
+            <p>
+              ¿Cliente registrado?
+              <a href="login-cliente.html">Inicia sesión</a>
+              para vincular esta solicitud a tu cuenta y darle seguimiento en línea.
+            </p>
+          </div>
+        </div>
+
+        <form id="solicitud-form" novalidate>
+          <input type="hidden" id="linked-client-id" name="linked_client_id" value="" autocomplete="off" />
+          <!-- Cliente -->
+          <section class="form-card" aria-labelledby="sec-cliente">
+            <div class="form-section-head">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <h2 id="sec-cliente">Información del Cliente</h2>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="nombre-cliente">Nombre del Cliente / Empresa</label>
+                <input type="text" id="nombre-cliente" name="nombre_cliente" autocomplete="organization" required />
+              </div>
+              <div class="field">
+                <label for="telefono-cliente">Teléfono <span class="field-optional">(opcional)</span></label>
+                <input
+                  type="tel"
+                  id="telefono-cliente"
+                  name="telefono_cliente"
+                  autocomplete="tel"
+                  inputmode="tel"
+                />
+              </div>
+              <div class="field">
+                <label for="email-cliente">Correo electrónico <span class="field-optional">(opcional)</span></label>
+                <input
+                  type="email"
+                  id="email-cliente"
+                  name="email_cliente"
+                  autocomplete="email"
+                  inputmode="email"
+                />
+              </div>
+              <div class="field">
+                <label for="distribuidor">Distribuidor</label>
+                <input type="text" id="distribuidor" name="distribuidor" />
+              </div>
+              <div class="field">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha" />
+              </div>
+              <div class="field">
+                <label for="ubicacion-texto">Ubicación</label>
+                <input type="text" id="ubicacion-texto" name="ubicacion" placeholder="Dirección o zona" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Equipo -->
+          <section class="form-card" aria-labelledby="sec-equipo">
+            <div class="form-section-head">
+              <span class="material-symbols-outlined" aria-hidden="true">settings_suggest</span>
+              <h2 id="sec-equipo">Datos del Equipo</h2>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="marca">Marca</label>
+                <input type="text" id="marca" name="marca" />
+              </div>
+              <div class="field">
+                <label for="modelo">Modelo</label>
+                <input type="text" id="modelo" name="modelo" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="serie">Número de Serie</label>
+                <input type="text" id="serie" name="serie" />
+              </div>
+            </div>
+            <hr class="hr-soft" />
+            <div class="form-grid form-grid--3">
+              <div class="field">
+                <label for="amperaje">Amperaje</label>
+                <input type="text" id="amperaje" name="amperaje" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="voltaje">Voltaje</label>
+                <input type="text" id="voltaje" name="voltaje" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="presion">Presión</label>
+                <input type="text" id="presion" name="presion" />
+              </div>
+              <div class="field">
+                <label for="temp-ambiente">Temp. Ambiente</label>
+                <input type="text" id="temp-ambiente" name="temp_ambiente" />
+              </div>
+              <div class="field">
+                <label for="temp-cabina">Temp. Cabina</label>
+                <input type="text" id="temp-cabina" name="temp_cabina" />
+              </div>
+            </div>
+            <fieldset class="field" style="border: none; padding: 0; margin: var(--space-md) 0 0">
+              <legend>Tipo de Servicio</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="tipo-servicio" value="revision" /> Revisión</label>
+                <label><input type="radio" name="tipo-servicio" value="reparacion" checked /> Reparación</label>
+                <label><input type="radio" name="tipo-servicio" value="mantenimiento" /> Mantenimiento</label>
+              </div>
+            </fieldset>
+            <fieldset class="field" style="border: none; padding: 0; margin: var(--space-md) 0 0">
+              <legend>Garantía</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="garantia" value="vigente" checked /> Vigente</label>
+                <label><input type="radio" name="garantia" value="expirada" /> Expirada</label>
+              </div>
+            </fieldset>
+            <div class="field" style="margin-top: var(--space-md)">
+              <label for="refacciones">Refacciones</label>
+              <select id="refacciones" name="refacciones">
+                <option value="na">No aplica / Ninguna</option>
+                <option value="colocadas">Colocadas</option>
+                <option value="cotizar">Por cotizar</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- GPS -->
+          <section class="form-card" aria-labelledby="sec-gps">
+            <div class="form-section-head">
+              <span class="material-symbols-outlined" aria-hidden="true">distance</span>
+              <h2 id="sec-gps">Ubicación GPS</h2>
+            </div>
+            <div class="form-map-actions">
+              <button type="button" class="btn btn--secondary" id="btn-geo">
+                <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+                Obtener
+              </button>
+            </div>
+            <div class="map-wrap">
+              <iframe
+                id="map-frame"
+                title="Mapa de ubicación"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <p class="field-hint">
+              Presiona «Obtener» para cargar tu ubicación o indica coordenadas manuales.
+            </p>
+            <p class="field-hint field-hint--tight">
+              Si no puedes usar el GPS, ingresa latitud y longitud (ej. 19.4326, -99.1332) y pulsa «Aplicar coordenadas
+              en mapa».
+            </p>
+            <div class="form-grid form-grid--2" style="margin-top: var(--space-md)">
+              <div class="field">
+                <label for="lat">Latitud</label>
+                <input type="text" id="lat" name="lat" placeholder="ej. 19.432608" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="lon">Longitud</label>
+                <input type="text" id="lon" name="lon" placeholder="ej. -99.133209" autocomplete="off" />
+              </div>
+            </div>
+            <button type="button" class="btn btn--secondary" id="btn-apply-coords" style="margin-top: var(--space-md)">
+              Aplicar coordenadas en mapa
+            </button>
+          </section>
+
+          <!-- Fotos -->
+          <section class="form-card" aria-labelledby="sec-fotos">
+            <div class="form-section-head">
+              <span class="material-symbols-outlined" aria-hidden="true">camera_alt</span>
+              <h2 id="sec-fotos">Evidencia Fotográfica</h2>
+            </div>
+            <div class="field">
+              <label>Foto del Equipo 1 (Obligatoria)</label>
+              <div class="photo-actions">
+                <label>
+                  <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+                  Tomar / elegir Foto 1
+                  <input type="file" id="foto1" name="foto1" accept="image/*" capture="environment" />
+                </label>
+              </div>
+              <div class="photo-preview-row" id="preview-foto1" hidden aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label>Foto del Equipo 2 (Obligatoria)</label>
+              <div class="photo-actions">
+                <label>
+                  <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+                  Tomar / elegir Foto 2
+                  <input type="file" id="foto2" name="foto2" accept="image/*" capture="environment" />
+                </label>
+              </div>
+              <div class="photo-preview-row" id="preview-foto2" hidden aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label>Foto del Equipo 3 (Opcional)</label>
+              <div class="photo-actions">
+                <label>
+                  <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+                  Tomar / elegir Foto 3
+                  <input type="file" id="foto3" name="foto3" accept="image/*" capture="environment" />
+                </label>
+              </div>
+              <div class="photo-preview-row" id="preview-foto3" hidden aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label>Placa de Especificaciones (Oblig.)</label>
+              <div class="photo-actions">
+                <label>
+                  <span class="material-symbols-outlined" aria-hidden="true">camera</span>
+                  Tomar / elegir Placa
+                  <input type="file" id="foto-placa" name="foto_placa" accept="image/*" capture="environment" />
+                </label>
+              </div>
+              <div class="photo-preview-row" id="preview-foto-placa" hidden aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="falla">Falla Reportada / Observaciones</label>
+              <textarea id="falla" name="falla" rows="4"></textarea>
+            </div>
+          </section>
+
+          <!-- PDF -->
+          <section class="form-card pdf-panel">
+            <div class="form-submit-bar">
+              <button type="button" class="btn btn--primary-fill" id="btn-generar-pdf">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                Generar Documento PDF (Obligatorio)
+              </button>
+            </div>
+          </section>
+          <!-- Oculto: la vista previa del PDF dispara envío mediante window.opener + requestSubmit -->
+          <button type="submit" id="btn-enviar" class="visually-hidden" tabindex="-1" aria-hidden="true">
+            Enviar solicitud
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="site-footer">
+        <div class="site-footer__meta">
+          <div class="site-footer__brand">KitchenServ</div>
+          <p class="site-footer__copy">
+            © 2026 KitchenServ Industrial. Fiabilidad y precisión para cocinas comerciales.
+          </p>
+        </div>
+        <nav class="site-footer__links" aria-label="Pie de página">
+          <a href="login-cliente.html">Iniciar sesión</a>
+          <a href="registro-cliente.html">Registro de clientes</a>
+          <a href="#">Política de Privacidad</a>
+          <a href="index.html">Inicio</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/supabase-config.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/solicitudPdfDesign.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js" defer></script>
+    <script src="js/solicitudPdfRender.js" defer></script>
+    <script src="js/imageOptimize.js" defer></script>
+    <script src="js/solicitud.js" defer></script>
+    <script type="module" src="js/solicitudPrefill.mjs"></script>
+    <script type="module" src="js/solicitudSubmit.mjs"></script>
+  </body>
+</html>

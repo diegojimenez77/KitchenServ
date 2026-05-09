@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis solicitudes | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a href="#mis-solicitudes-main" class="visually-hidden">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt=""
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="mis-solicitudes-main" class="form-page">
+      <div class="container" style="max-width: 900px">
+        <div class="form-page__toolbar">
+          <a class="form-back" href="solicitud.html">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Nueva solicitud
+          </a>
+          <h1 class="heading-lg form-page__title">Mis solicitudes</h1>
+        </div>
+        <p class="field-hint" id="mis-solicitudes-gate" hidden></p>
+        <p class="body-lg">Sesión: <strong id="mis-solicitudes-email">—</strong></p>
+        <div style="margin: var(--space-md) 0; display: flex; flex-wrap: wrap; gap: var(--space-md)">
+          <a class="btn btn--secondary" href="login-cliente.html">Iniciar sesión</a>
+          <button type="button" class="btn btn--primary-fill" id="btn-mis-sol-logout" hidden>Cerrar sesión</button>
+          <button type="button" class="btn btn--secondary" id="btn-mis-sol-reload">Actualizar</button>
+        </div>
+        <div id="mis-solicitudes-banner" class="registro-status" hidden></div>
+        <div class="erp-table-wrap" style="margin-top: var(--space-md)">
+          <table class="erp-table" aria-describedby="mis-solicitudes-caption">
+            <caption id="mis-solicitudes-caption" class="visually-hidden">
+              Listado de servicios vinculados a tu cuenta
+            </caption>
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Alta</th>
+                <th>Estado</th>
+                <th>Equipo</th>
+                <th>PDF</th>
+              </tr>
+            </thead>
+            <tbody id="mis-solicitudes-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/mis-solicitudes.js"></script>
+  </body>
+</html>

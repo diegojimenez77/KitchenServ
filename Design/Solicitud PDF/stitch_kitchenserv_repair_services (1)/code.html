@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e7e8e9",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#ddb7ff",
+                        "on-primary-fixed": "#2c0050",
+                        "tertiary-container": "#2e303f",
+                        "secondary-fixed": "#f0dbff",
+                        "on-background": "#191c1d",
+                        "primary-fixed": "#f0dbff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#5f2c90",
+                        "on-primary-container": "#ba7ef4",
+                        "on-secondary": "#ffffff",
+                        "primary": "#2e0052",
+                        "on-surface-variant": "#4c4451",
+                        "on-tertiary-fixed-variant": "#444655",
+                        "tertiary": "#191b29",
+                        "background": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "secondary": "#7846aa",
+                        "surface-tint": "#7b41b3",
+                        "on-primary-fixed-variant": "#622599",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-container": "#9798aa",
+                        "outline": "#7d7483",
+                        "tertiary-fixed-dim": "#c5c5d8",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e1e1f5",
+                        "secondary-container": "#c994fe",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-secondary-container": "#572388",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "on-surface": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "primary-container": "#4b0082",
+                        "outline-variant": "#cec3d3",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-fixed": "#191b29"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white; padding: 0; margin: 0; }
+            .print-container { width: 100%; max-width: 100%; margin: 0; box-shadow: none; border: none; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body-md text-on-surface p-base md:p-lg min-h-screen">
+<!-- Top Navigation Anchor (Shared Component Mapping) -->
+<header class="bg-surface docked full-width top-0 border-b border-outline-variant flex justify-between items-center w-full px-gutter py-sm max-w-container-max mx-auto mb-md no-print">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary">KitchenServ</span>
+</div>
+<nav class="hidden md:flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary font-bold font-label-sm text-label-sm" href="#">Service Orders</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Inventory</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg flex items-center gap-xs font-label-sm text-label-sm hover:opacity-80 transition-opacity" onclick="window.print()">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                Export PDF
+            </button>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">settings</span>
+</div>
+</header>
+<!-- Main Service Order Canvas -->
+<main class="print-container max-w-[850px] mx-auto bg-white shadow-sm border border-outline-variant p-md md:p-xl relative overflow-hidden">
+<!-- Document Header -->
+<div class="flex flex-col md:flex-row justify-between items-start border-b-2 border-primary pb-md mb-md gap-md">
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">KitchenServ</h1>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Aura Precision Industrial</p>
+</div>
+<div class="text-right">
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase font-bold">ORDEN DE SERVICIO</h2>
+<div class="flex flex-col items-end gap-1 mt-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Folio: <span class="text-primary font-bold">KS-89210-24</span></p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Fecha: <span class="text-on-surface font-semibold">24 / 05 / 2024</span></p>
+</div>
+</div>
+</div>
+<!-- General Information Block -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-outline-variant mb-md">
+<!-- Left Column -->
+<div class="divide-y divide-outline-variant border-r border-outline-variant">
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">CLIENTE:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">HILTON REFORMA MÉXICO</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">UBICACIÓN:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">Cocina Central - Nivel 2</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">EQUIPO:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">Horno Combinado Industrial</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">MODELO:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">Rational iCombi Pro 10-1/1</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="divide-y divide-outline-variant">
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">DISTRIBUIDOR:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">EQUIPOS PRO CDMX</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">MARCA:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">RATIONAL</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">SERIE:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">E11SH2105128456</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high px-sm py-2 w-32 font-label-sm text-label-sm text-primary font-bold uppercase border-r border-outline-variant">ORDEN:</div>
+<div class="px-sm py-2 flex-grow text-on-surface font-body-md text-body-md">#44502-A</div>
+</div>
+</div>
+</div>
+<!-- Diagnosis Section -->
+<div class="mb-md">
+<div class="bg-primary text-on-primary font-label-sm text-label-sm font-bold px-sm py-1 uppercase mb-0">DIAGNÓSTICO TÉCNICO</div>
+<div class="border border-primary min-h-[140px] p-sm text-on-surface font-body-md text-body-md bg-surface-container-lowest leading-relaxed">
+                Falla reportada: El equipo no alcanza la temperatura de cocción en modo vapor. Se detecta acumulación excesiva de cal en el generador de vapor y falla en la sonda de temperatura interna. Se requiere descalcificación profunda y reemplazo preventivo de empaques de puerta para asegurar hermeticidad.
+            </div>
+</div>
+<!-- Technical Parameters -->
+<div class="grid grid-cols-3 gap-0 border border-outline-variant mb-md text-center">
+<div class="border-r border-outline-variant">
+<div class="bg-surface-container-high font-label-sm text-label-sm text-primary font-bold py-1 border-b border-outline-variant">AMPERAJE</div>
+<div class="py-2 font-body-md text-body-md">14.5 A</div>
+</div>
+<div class="border-r border-outline-variant">
+<div class="bg-surface-container-high font-label-sm text-label-sm text-primary font-bold py-1 border-b border-outline-variant">VOLTAJE</div>
+<div class="py-2 font-body-md text-body-md">220 V</div>
+</div>
+<div>
+<div class="bg-surface-container-high font-label-sm text-label-sm text-primary font-bold py-1 border-b border-outline-variant">PRESIÓN</div>
+<div class="py-2 font-body-md text-body-md">3.2 Bar</div>
+</div>
+</div>
+<!-- Service Status / Checkboxes -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+<div class="grid grid-cols-2 gap-0 border border-outline-variant">
+<div class="bg-surface-container-high p-2 font-label-sm text-label-sm text-primary font-bold border-r border-b border-outline-variant">TEMP. AMBIENTE:</div>
+<div class="p-2 border-b border-outline-variant font-body-md text-body-md">24°C</div>
+<div class="bg-surface-container-high p-2 font-label-sm text-label-sm text-primary font-bold border-r border-outline-variant">TEMP. CABINA:</div>
+<div class="p-2 font-body-md text-body-md">185°C</div>
+</div>
+<div class="flex flex-col border border-outline-variant divide-y divide-outline-variant">
+<div class="flex items-center">
+<div class="bg-surface-container-high p-2 w-32 font-label-sm text-label-sm text-primary font-bold border-r border-outline-variant">GARANTÍA:</div>
+<div class="p-2 flex gap-md">
+<label class="flex items-center gap-xs cursor-pointer"><span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">check_box</span> <span class="font-label-sm">SÍ</span></label>
+<label class="flex items-center gap-xs cursor-pointer"><span class="material-symbols-outlined text-[20px] text-outline">check_box_outline_blank</span> <span class="font-label-sm">NO</span></label>
+</div>
+</div>
+<div class="flex items-center">
+<div class="bg-surface-container-high p-2 w-32 font-label-sm text-label-sm text-primary font-bold border-r border-outline-variant">SERVICIO:</div>
+<div class="p-2 flex flex-wrap gap-sm">
+<label class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-outline">check_box_outline_blank</span> <span class="text-[11px] font-bold">REVISIÓN</span></label>
+<label class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">check_box</span> <span class="text-[11px] font-bold">REPARACIÓN</span></label>
+<label class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-outline">check_box_outline_blank</span> <span class="text-[11px] font-bold">MANTENIMIENTO</span></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Parts Table -->
+<div class="mb-md overflow-hidden border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary text-on-primary font-label-sm text-label-sm">
+<tr>
+<th class="px-sm py-2 border-r border-on-primary/20">DESCRIPCIÓN DE REFACCIONES</th>
+<th class="px-sm py-2 w-28 text-center border-r border-on-primary/20">COLOCADAS</th>
+<th class="px-sm py-2 w-28 text-center">POR COTIZAR</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md">
+<tr class="hover:bg-surface-container-low">
+<td class="px-sm py-2 border-r border-outline-variant">Pastillas Descalcificadoras Active Green (Caja 150 pz)</td>
+<td class="px-sm py-2 text-center border-r border-outline-variant"><span class="material-symbols-outlined text-primary">check_circle</span></td>
+<td class="px-sm py-2 text-center"></td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="px-sm py-2 border-r border-outline-variant">Empaque Perimetral Puerta 10-1/1 Rational</td>
+<td class="px-sm py-2 text-center border-r border-outline-variant"></td>
+<td class="px-sm py-2 text-center font-bold text-secondary">A COTIZAR</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="px-sm py-2 border-r border-outline-variant">Sonda de núcleo 6 sensores iCombi Pro</td>
+<td class="px-sm py-2 text-center border-r border-outline-variant"></td>
+<td class="px-sm py-2 text-center font-bold text-secondary">A COTIZAR</td>
+</tr>
+<tr class="h-8"><td class="border-r border-outline-variant"></td><td class="border-r border-outline-variant"></td><td></td></tr>
+<tr class="h-8"><td class="border-r border-outline-variant"></td><td class="border-r border-outline-variant"></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<!-- Observations -->
+<div class="mb-md">
+<div class="bg-surface-container-high px-sm py-1 font-label-sm text-label-sm text-primary font-bold uppercase border border-outline-variant border-b-0">OBSERVACIONES ADICIONALES</div>
+<div class="border border-outline-variant p-sm min-h-[60px] text-body-md">
+                Se sugiere limpieza externa del condensador semanalmente para evitar sobrecalentamiento de componentes electrónicos. Próxima visita de mantenimiento preventivo sugerida: Agosto 2024.
+            </div>
+</div>
+<!-- Signatures and Contacts -->
+<div class="grid grid-cols-2 gap-md mb-md">
+<div class="flex flex-col">
+<div class="border border-outline-variant h-32 mb-2 bg-surface-container-lowest flex items-center justify-center">
+<img alt="Signature area placeholder" class="h-20 opacity-10 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApLvB7TZI4APADYpw0tFyhKFuEbJdb9JcCmZcaN7Q2Gesa5PajFs6-KEmPChDe829SsK_jFTSulHf71BaIb9fYUsXUgKc2ZQ1vXjsuzYBZx8XjcYseCM53b0IoDXE0ZCoV-ZKcOXuowFs607FzKKDMQvcw7AsnO_P9FLmpL5-JOA-Pt1dbvqzXntRcl1iU1jg8K8iy5Z5kzyRaBC5eGWU5EAGDYCA6AHRFsQBQA06Ah2N1tyQQZEL3I0xck1vV3VwobCEJvFJltkps"/>
+</div>
+<div class="border-t-2 border-primary pt-1">
+<p class="font-label-sm text-label-sm font-bold text-primary">FIRMA DEL TÉCNICO</p>
+<p class="font-body-md text-[13px] text-on-surface-variant">Ing. Ricardo Mendoza | ID: T-7742</p>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="border border-outline-variant h-32 mb-2 bg-surface-container-lowest"></div>
+<div class="border-t-2 border-primary pt-1">
+<p class="font-label-sm text-label-sm font-bold text-primary">FIRMA DEL CLIENTE</p>
+<div class="flex flex-col gap-0 text-[12px] text-on-surface-variant">
+<p>Nombre: _________________________</p>
+<p>Tel: _____________________________</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Branding -->
+<footer class="border-t border-outline-variant pt-md mt-md flex flex-col items-center text-center">
+<div class="flex items-center gap-md mb-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">mail</span>
+<span class="font-label-sm text-label-sm">servicios@kitchenserv.com.mx</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">phone_iphone</span>
+<span class="font-label-sm text-label-sm">+52 55 1234 5678</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">language</span>
+<span class="font-label-sm text-label-sm">www.kitchenserv.com.mx</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-outline max-w-[600px]">
+                KitchenServ Industrial Reliability. En esta Orden de Servicio se plasman los detalles técnicos para sustentar nuestro trabajo y garantizar mejores resultados de reparación. Las refacciones listadas "Por Cotizar" se enviarán formalmente en un presupuesto independiente en un lapso de 24 horas.
+            </p>
+<div class="mt-md opacity-20 no-print">
+<span class="font-headline-md text-headline-md font-bold text-primary italic">KitchenServ</span>
+</div>
+</footer>
+<!-- Decorative reliability meter (Visual Brand Identity) -->
+<div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-secondary via-primary to-primary-container"></div>
+</main>
+<!-- Shared Component: Bottom Navigation for Mobile (Suppressed for focused task) -->
+<!-- Suppression Logic: Suppressed because page is a PDF Template / Tool -->
+</body></html>

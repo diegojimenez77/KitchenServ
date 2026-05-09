@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel de administración | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dashboard-layout">
+    
+    <aside class="dashboard-sidebar">
+      <a class="site-header__brand" href="index.html" style="margin-bottom: var(--space-md);">
+        <img
+          class="site-header__logo"
+          alt=""
+          src="../../Design/kitchenserv_logo/onlylogo.png"
+          width="40"
+          height="40"
+        />
+        <span class="site-header__title">KitchenServ</span>
+      </a>
+      
+      <p class="label-sm" style="color: var(--color-on-surface-variant); margin-bottom: var(--space-xs);">MENÚ PRINCIPAL</p>
+      <nav class="panel-nav" aria-label="Módulos internos" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <a href="panel-administrador.html" style="font-weight: 600; color: var(--color-primary); padding: var(--space-xs); border-radius: var(--radius-sm); background: var(--color-primary-fixed);">Servicios</a>
+        <a href="admin-clientes.html" style="padding: var(--space-xs);">Clientes y ubicaciones</a>
+        <a href="admin-equipos.html" style="padding: var(--space-xs);">Equipos</a>
+        <a href="admin-inventario.html" style="padding: var(--space-xs);">Inventario</a>
+        <a href="panel-contador.html" style="padding: var(--space-xs);">Finanzas</a>
+        <a href="admin-nomina.html" style="padding: var(--space-xs);">Nómina</a>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <p class="body-sm" style="font-size: 12px; margin-bottom: var(--space-sm);">
+          Sesión: <br/><strong id="admin-session-email" style="word-break: break-all;">—</strong>
+        </p>
+        <button type="button" class="btn btn--secondary" id="btn-admin-logout" style="width: 100%;">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content" style="padding: var(--space-xl) var(--gutter); max-width: 1200px; width: 100%;">
+      <div class="form-page__toolbar">
+        <h1 class="heading-lg form-page__title">Panel de administración</h1>
+      </div>
+
+      <p id="admin-panel-gate" class="field-hint" hidden></p>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.1s;">
+          <h2 class="heading-md">Métricas Generales</h2>
+          <div id="admin-metrics" style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-md)">
+            <!-- Skeleton para simular carga inicial -->
+            <div class="metric-card skeleton" style="height: 100px;"></div>
+            <div class="metric-card skeleton" style="height: 100px;"></div>
+            <div class="metric-card skeleton" style="height: 100px;"></div>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.2s;">
+          <h2 class="heading-md">Servicios recientes</h2>
+          <div id="admin-ui-banner" class="registro-status" hidden></div>
+
+          <div style="margin: var(--space-md) 0; display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end">
+            <label class="field" style="margin: 0; min-width: 12rem">
+              <span>Filtro por estado</span>
+              <select id="filter-status">
+                <option value="">Todos</option>
+                <option value="pendiente">pendiente</option>
+                <option value="asignado">asignado</option>
+                <option value="en_proceso">en_proceso</option>
+                <option value="completado">completado</option>
+                <option value="facturado">facturado</option>
+              </select>
+            </label>
+            <label class="field" style="margin: 0; min-width: 12rem">
+              <span>Técnico asignado</span>
+              <select id="filter-technician">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label class="field" style="margin: 0; flex: 1; min-width: 14rem">
+              <span>Buscar</span>
+              <input
+                type="search"
+                id="admin-service-search"
+                placeholder="Cliente, equipo, serie o id…"
+                autocomplete="off"
+              />
+            </label>
+            <button type="button" class="btn btn--primary-fill" id="btn-admin-reload">Actualizar lista</button>
+          </div>
+
+          <div class="erp-table-wrap">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Cliente</th>
+                  <th>Equipo</th>
+                  <th>Estado</th>
+                  <th>Creado</th>
+                  <th>Detalle</th>
+                  <th>PDF</th>
+                  <th>Asignar</th>
+                </tr>
+              </thead>
+              <tbody id="admin-services-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.3s;">
+          <h2 class="heading-md">Gestión de Empleados</h2>
+          
+          <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-lg); margin-top: var(--space-md);">
+            <div>
+              <h3 class="heading-sm" style="font-weight: 600; margin-bottom: var(--space-sm);">Empleados Registrados</h3>
+              <div class="erp-table-wrap">
+                <table class="erp-table">
+                  <thead>
+                    <tr>
+                      <th>Id</th>
+                      <th>Perfil (UUID)</th>
+                      <th>Nombre</th>
+                      <th>Correo</th>
+                      <th>Alta</th>
+                      <th>Activo</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-employees-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="heading-sm" style="font-weight: 600; margin-bottom: var(--space-sm);">Nuevo Registro</h3>
+              <p class="field-hint" style="margin-bottom: var(--space-md);">
+                Copia el UUID del usuario desde Supabase (Authentication) y pégalo aquí para habilitar su acceso técnico.
+              </p>
+              <form id="form-new-employee" class="form-grid form-grid--2" style="align-items: end">
+                <div class="field">
+                  <label for="emp-profile-id">UUID de perfil (auth.users)</label>
+                  <input type="text" id="emp-profile-id" name="profile_id" required autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--secondary">Crear registro</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Ya no usamos panel-administrador.js directamente aquí porque lo modularizaremos,
+         pero por ahora referenciamos main_admin.js que será nuestro entrypoint -->
+    <script type="module" src="js/main_admin.js"></script>
+  </body>
+</html>

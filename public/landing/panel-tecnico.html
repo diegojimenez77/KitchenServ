@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel técnico | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a class="site-header__brand" href="index.html" style="margin-bottom: var(--space-md);">
+        <img
+          class="site-header__logo"
+          alt=""
+          src="../../Design/kitchenserv_logo/onlylogo.png"
+          width="40"
+          height="40"
+        />
+        <span class="site-header__title">KitchenServ</span>
+      </a>
+
+      <p class="label-sm" style="color: var(--color-on-surface-variant); margin-bottom: var(--space-xs);">MENÚ TÉCNICO</p>
+      <nav class="panel-nav" aria-label="Módulos internos" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <a href="panel-tecnico.html" style="font-weight: 600; color: var(--color-primary); padding: var(--space-xs); border-radius: var(--radius-sm); background: var(--color-primary-fixed);">Mis servicios</a>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <p class="body-sm" style="font-size: 12px; margin-bottom: var(--space-sm);">
+          Sesión: <br/><strong id="tecnico-session-email" style="word-break: break-all;">—</strong>
+        </p>
+        <button type="button" class="btn btn--secondary" id="btn-tecnico-logout" style="width: 100%;">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content" style="padding: var(--space-xl) var(--gutter); max-width: 1200px; width: 100%;">
+      <div class="form-page__toolbar">
+        <h1 class="heading-lg form-page__title">Panel técnico</h1>
+      </div>
+
+      <p id="tecnico-panel-gate" class="field-hint" hidden></p>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.1s;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="heading-md">Mis servicios asignados</h2>
+            <button type="button" class="btn btn--secondary" id="btn-tecnico-reload">Actualizar lista</button>
+          </div>
+          <div id="tecnico-ui-banner" class="registro-status" hidden style="margin-top: var(--space-md);"></div>
+          
+          <div
+            id="tecnico-bandeja-tabs"
+            class="tecnico-bandeja-tabs"
+            role="tablist"
+            aria-label="Filtrar por estado"
+            style="margin-top: var(--space-md)"
+          ></div>
+          <div id="tecnico-services-cards" class="tecnico-svc-cards" aria-live="polite"></div>
+          
+          <div class="erp-table-wrap tecnico-table-only-desktop" style="margin-top: var(--space-md)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Cliente</th>
+                  <th>Estado</th>
+                  <th>Agendado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tecnico-services-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tecnico-service-detail" class="glass-card animate-slide-up" style="animation-delay: 0.2s;" hidden>
+          <!-- Contenido renderizado por JS -->
+        </section>
+      </div>
+    </main>
+
+    <script defer src="js/supabase-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/solicitudPdfDesign.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script defer src="js/solicitudPdfRender.js"></script>
+    <script type="module" src="js/main_tecnico.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenServ - Área de Clientes</title>
+<!-- Google Fonts: Space Grotesk for 'Aura Precision' look -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#4B0082', // Deep Purple from Landing Page
+              hover: '#3a0066',
+              accent: '#8A2BE2'
+            }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    input::placeholder {
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+  </style>
+<style data-purpose="layout-refinements">
+    /* Subtle glassmorphism or soft shadows for the card */
+    .login-card {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+    .demo-box {
+      border: 1px dashed #cbd5e1;
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col items-center justify-center p-4">
+<!-- BEGIN: MainContainer -->
+<main class="w-full max-w-md" data-purpose="auth-container">
+<!-- BEGIN: BrandLogo -->
+<div class="flex flex-col items-center mb-8" data-purpose="header-brand">
+<!-- Placeholder for KitchenServ Logo - similar to the one in Screen_11 -->
+<div class="bg-brand-primary w-16 h-16 rounded-full flex items-center justify-center mb-4 shadow-lg">
+<svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold text-brand-primary tracking-tight">KITCHENSERV</h1>
+<p class="text-slate-500 font-medium mt-2 text-center uppercase tracking-widest text-xs">Área de Clientes</p>
+</div>
+<!-- END: BrandLogo -->
+<!-- BEGIN: AuthCard -->
+<section class="login-card bg-white rounded-3xl p-8 md:p-10 border border-slate-100">
+<div class="text-center mb-8">
+<h2 class="text-xl font-bold text-slate-800 mb-2">Bienvenido de nuevo</h2>
+<p class="text-slate-500 text-sm leading-relaxed">
+          Consulta el estado de tus solicitudes de mantenimiento y servicios técnicos.
+        </p>
+</div>
+<!-- BEGIN: DemoCredentials (Optional reference from IMAGE_17) -->
+<div class="demo-box rounded-xl p-4 mb-8 text-center" data-purpose="demo-info">
+<h3 class="text-xs font-bold text-brand-primary uppercase tracking-wider mb-2">Acceso de Demostración</h3>
+<p class="text-[11px] text-slate-500 mb-3 leading-tight">Usa esta cuenta para explorar el panel de gestión:</p>
+<div class="text-xs text-slate-700 space-y-1">
+<p><strong>Usuario:</strong> cliente@kitchenserv.com</p>
+<p><strong>Contraseña:</strong> <code class="bg-slate-200 px-1 rounded">kitchen2024</code></p>
+</div>
+</div>
+<!-- END: DemoCredentials -->
+<!-- BEGIN: LoginForm -->
+<form action="#" class="space-y-6" data-purpose="login-form" method="POST">
+<!-- Email Field -->
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1" for="email">Correo Electrónico</label>
+<input class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-primary focus:border-transparent transition-all outline-none text-slate-700" id="email" name="email" placeholder="ejemplo@empresa.com" required="" type="email"/>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1" for="password">Contraseña</label>
+<input class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-primary focus:border-transparent transition-all outline-none text-slate-700" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<div class="flex justify-end mt-2">
+<a class="text-xs text-brand-primary hover:underline font-medium" href="#">¿Olvidaste tu contraseña?</a>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-brand-primary hover:bg-brand-hover text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-[0.98] uppercase tracking-widest text-sm" type="submit">
+          Entrar al Portal
+        </button>
+</form>
+<!-- END: LoginForm -->
+<!-- BEGIN: FooterLinks -->
+<div class="mt-10 text-center space-y-4">
+<p class="text-sm text-slate-600">
+          ¿No tienes cuenta? 
+          <a class="text-brand-primary font-bold hover:underline ml-1" href="#">Regístrate</a>
+</p>
+<div class="pt-4 border-t border-slate-50">
+<a class="text-xs text-slate-400 hover:text-slate-600 transition-colors flex items-center justify-center gap-2" href="#">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+            Volver al inicio
+          </a>
+</div>
+</div>
+<!-- END: FooterLinks -->
+</section>
+<!-- END: AuthCard -->
+<!-- BEGIN: PageFooter -->
+<footer class="mt-8 text-center">
+<p class="text-[10px] text-slate-400 uppercase tracking-widest">
+        © 2024 KitchenServ Industrial. Todos los derechos reservados.
+      </p>
+</footer>
+<!-- END: PageFooter -->
+</main>
+<!-- END: MainContainer -->
+</body></html>

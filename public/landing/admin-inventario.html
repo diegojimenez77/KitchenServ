@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Inventario | KitchenServ ERP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a class="site-header__brand" href="index.html" style="margin-bottom: var(--space-md);">
+        <img class="site-header__logo" alt="" src="../../Design/kitchenserv_logo/onlylogo.png" width="40" height="40" />
+        <span class="site-header__title">KitchenServ</span>
+      </a>
+      
+      <p class="label-sm" style="color: var(--color-on-surface-variant); margin-bottom: var(--space-xs);">MENÚ PRINCIPAL</p>
+      <nav class="panel-nav" aria-label="Módulos internos" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <a href="panel-administrador.html" style="padding: var(--space-xs);">Servicios</a>
+        <a href="admin-clientes.html" style="padding: var(--space-xs);">Clientes y ubicaciones</a>
+        <a href="admin-equipos.html" style="padding: var(--space-xs);">Equipos</a>
+        <a href="admin-inventario.html" style="font-weight: 600; color: var(--color-primary); padding: var(--space-xs); border-radius: var(--radius-sm); background: var(--color-primary-fixed);">Inventario</a>
+        <a href="panel-contador.html" style="padding: var(--space-xs);">Finanzas</a>
+        <a href="admin-nomina.html" style="padding: var(--space-xs);">Nómina</a>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <p class="body-sm" style="font-size: 12px; margin-bottom: var(--space-sm);">
+          Sesión: <br/><strong id="admin-session-email" style="word-break: break-all;">—</strong>
+        </p>
+        <button type="button" class="btn btn--secondary" id="btn-admin-logout" style="width: 100%;">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content" style="padding: var(--space-xl) var(--gutter); max-width: 1200px; width: 100%;">
+      <div class="form-page__toolbar">
+        <h1 class="heading-lg form-page__title">Inventario</h1>
+      </div>
+
+      <div id="inv-banner" class="registro-status" hidden></div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.1s;">
+          <h2 class="heading-md">Alertas de stock bajo</h2>
+          <div class="erp-table-wrap">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Stock</th>
+                  <th>Mínimo</th>
+                </tr>
+              </thead>
+              <tbody id="inv-low-body"></tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn--secondary" id="btn-inv-reload" style="margin-top: var(--space-md);">Actualizar tablas</button>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.2s;">
+          <h2 class="heading-md">Gestión de Artículos</h2>
+          <form id="form-item" class="form-grid form-grid--2" style="margin-top: var(--space-md);">
+            <input type="hidden" id="i-id" />
+            <div class="field"><label for="i-name">Nombre</label><input id="i-name" required /></div>
+            <div class="field"><label for="i-sku">SKU</label><input id="i-sku" /></div>
+            <div class="field"><label for="i-unit">Unidad</label><input id="i-unit" /></div>
+            <div class="field"><label for="i-cost">Costo</label><input id="i-cost" type="number" step="any" /></div>
+            <div class="field"><label for="i-price">Precio</label><input id="i-price" type="number" step="any" /></div>
+            <div class="field"><label for="i-stock">Stock inicial / actual</label><input id="i-stock" type="number" step="any" /></div>
+            <div class="field"><label for="i-min">Stock mínimo</label><input id="i-min" type="number" step="any" /></div>
+            <div class="field" style="grid-column: 1 / -1"><label for="i-desc">Descripción</label><textarea id="i-desc" rows="2"></textarea></div>
+            <div style="grid-column: 1 / -1; margin-top: var(--space-sm);"><button type="submit" class="btn btn--primary-fill">Guardar artículo</button></div>
+          </form>
+          
+          <div class="erp-table-wrap" style="margin-top: var(--space-lg)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>SKU</th>
+                  <th>Stock</th>
+                  <th>Mín</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.3s;">
+          <h2 class="heading-md">Movimiento (entrada / salida)</h2>
+          <form id="form-move" class="form-grid form-grid--2" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="m-item">Artículo</label>
+              <select id="m-item"></select>
+            </div>
+            <div class="field">
+              <label for="m-type">Tipo</label>
+              <select id="m-type">
+                <option value="entrada">entrada</option>
+                <option value="salida">salida</option>
+              </select>
+            </div>
+            <div class="field"><label for="m-qty">Cantidad</label><input id="m-qty" type="number" step="any" /></div>
+            <div class="field"><label for="m-service">Servicio relacionado (UUID opcional)</label><input id="m-service" type="text" placeholder="opcional" /></div>
+            <div class="field" style="grid-column: 1 / -1"><label for="m-reason">Motivo</label><input id="m-reason" type="text" /></div>
+            <div style="grid-column: 1 / -1; margin-top: var(--space-sm);"><button type="submit" class="btn btn--primary-fill">Registrar movimiento</button></div>
+          </form>
+          
+          <div class="erp-table-wrap" style="margin-top: var(--space-lg)">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Cantidad</th>
+                  <th>Motivo</th>
+                </tr>
+              </thead>
+              <tbody id="mov-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass-card animate-slide-up" style="animation-delay: 0.4s;">
+          <h2 class="heading-md">Refacción en servicio (precio histórico)</h2>
+          <form id="form-part" class="form-grid form-grid--2" style="margin-top: var(--space-md); align-items: end;">
+            <div class="field"><label for="p-service">ID servicio (UUID)</label><input id="p-service" type="text" required /></div>
+            <div class="field">
+              <label for="p-item">Pieza</label>
+              <select id="p-item"></select>
+            </div>
+            <div class="field"><label for="p-qty">Cantidad</label><input id="p-qty" type="number" step="any" /></div>
+            <div><button type="submit" class="btn btn--secondary" style="width: 100%;">Vincular refacción</button></div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/main_inventario.js"></script>
+  </body>
+</html>

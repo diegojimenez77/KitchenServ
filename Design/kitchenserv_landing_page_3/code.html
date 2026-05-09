@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenServ | Expertos en Mantenimiento Industrial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#2c0050",
+                        "tertiary-container": "#2e303f",
+                        "background": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c5c5d8",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#e1e1f5",
+                        "surface-bright": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#444655",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-container": "#ba7ef4",
+                        "on-tertiary-container": "#9798aa",
+                        "on-secondary-container": "#572388",
+                        "surface": "#f8f9fa",
+                        "inverse-primary": "#ddb7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2c0051",
+                        "tertiary": "#191b29",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#f0dbff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#191b29",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed-variant": "#5f2c90",
+                        "primary-container": "#4b0082",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "inverse-surface": "#2e3132",
+                        "secondary": "#7846aa",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#4c4451",
+                        "outline": "#7d7483",
+                        "surface-tint": "#7b41b3",
+                        "outline-variant": "#cec3d3",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "secondary-fixed": "#f0dbff",
+                        "on-background": "#191c1d",
+                        "secondary-container": "#c994fe",
+                        "surface-container-low": "#f3f4f5",
+                        "primary": "#2e0052",
+                        "on-primary-fixed-variant": "#622599",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reliability-meter {
+            background: linear-gradient(90deg, #ddb8ff 0%, #4b0082 100%);
+        }
+        .purple-overlay {
+            background: linear-gradient(rgba(46, 0, 82, 0.85), rgba(46, 0, 82, 0.7));
+        }
+        .brand-tint {
+            filter: grayscale(1) brightness(0.8) sepia(1) hue-rotate(240deg) saturate(3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- TopAppBar -->
+<nav class="bg-surface docked full-width top-0 sticky z-50 shadow-sm border-b border-outline-variant relative">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="KitchenServ Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uiVh0EWKmkKwBA1SufBD86au94IPAaHEk0nZSisWn2ZBS_aGnkb3CQBJUWpvkHgSJDXX2ipd03YSc40fqJhBNfHy7piQJRWIyJ9WgbimEheETim2GQenDO5Pe-C2i4zEl08522fbh_mChTS6xyz-a6BX80gXZMBLZwuRhbGebSTHFZGloP2PoKPoEaNysMx_QsQr8cS7HoR0y5uxySqE6elYTcUhmBzFbWOwR_Q6nbQKH5S1erIUa6gokU"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">KitchenServ</span>
+</div>
+<button class="text-primary p-2 hover:bg-surface-container rounded-full transition-colors order-last" id="menu-toggle">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div class="hidden absolute top-full left-0 w-full bg-surface-container-lowest border-b border-outline-variant shadow-lg z-40 py-md px-gutter" id="mobile-menu">
+<div class="flex flex-col gap-md max-w-container-max mx-auto"><button class="bg-primary-container text-white px-md py-sm rounded hover:bg-primary transition-all duration-200 active:scale-95 font-body-md w-full text-left mb-sm">Solicitar Servicio</button>
+<a class="font-headline-md text-headline-md text-primary hover:text-secondary transition-colors" href="#">Solicitud rápida</a>
+<a class="font-headline-md text-headline-md text-primary hover:text-secondary transition-colors" href="#">Clientes</a>
+<a class="font-headline-md text-headline-md text-primary hover:text-secondary transition-colors" href="#">Administrador</a>
+<a class="font-headline-md text-headline-md text-primary hover:text-secondary transition-colors" href="#">Técnicos</a>
+</div>
+</div>
+<script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    });
+</script></div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[80vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 purple-overlay z-10"></div>
+<img alt="Cocina industrial de alta gama con equipos de acero inoxidable" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0UvpHqquEqqqshQti3lKSuyMmEVWLHCXHSdY3QCmszpa7jP8Yj29-uFstdX1kQahXMjmCAqNMmY9MO7YjBhQTVJvldfulhq5dVBlP1Fde6lSmrtM5o9qpp8MI0ypQR8pB8mm6hnlHh-j8zC3DS4mnJgsgtNL0t0r7r1m3xw-zztP-N7gIWlta6lfgLm6-1OkQowYDxuSZ1d9fgdIX4I4jSk2DlEgjhP3RWJYGI4oMw_Ufsh3DBqGDq8IP5g6ejooDfsk4x88_ILo"/>
+</div>
+<div class="relative z-20 w-full px-gutter max-w-container-max mx-auto">
+<div class="max-w-3xl">
+<h1 class="font-headline-xl text-headline-xl text-white mb-md">
+                        Reparación y Mantenimiento Experto para Cocinas Industriales
+                    </h1>
+<p class="text-white/90 font-body-lg text-body-lg mb-lg">
+                        Garantizamos la fiabilidad de su cadena de frío y líneas de cocción. Brindamos soporte a las mejores marcas de la industria con maestría técnica y discreción profesional.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<button class="bg-white text-primary px-lg py-md rounded-lg font-bold hover:bg-surface-container-lowest transition-all">
+                            Solicitar Servicio
+                        </button>
+<button class="border-2 border-white text-white px-lg py-md rounded-lg font-bold hover:bg-white/10 transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined">chat</span>
+                            Soporte vía WhatsApp
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Brands Section -->
+<section class="py-xl bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-lg">Socios Técnicos de Confianza</p>
+<div class="flex flex-wrap justify-center items-center gap-xl opacity-60">
+<img alt="Logo corporativo industrial" class="h-12 w-auto brand-tint grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMqfWNvaEFySknkjaAQW-XKVlEB37pEBbCNRqYZwNdXBewksaEzmXAB2k0P6_nPK81xPTgoPXbUv9BZror45X5oVjGb4kOCuJ9T8okRpBoKzWEFZmg7e4sN2PNbG4Xj8CcRiTTfFyTAyjzxAZYO-GZAio1FA7WyE06sCjn31emjhwiAhwEIAVsK3yywow3ZOrLPr-TeVz946PveMAUp41avHPMTkEBbdZR8Xd87REm8_jvzr4pzijujIshiqYZ6E3TK3jtZrO_OmMQ"/>
+<img alt="Logo de refrigeración comercial" class="h-12 w-auto brand-tint grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfiPE16F54FAZTLmudCYlgJoLdCJaAWit7WRdSosiZ4vH2GIHu2SZeoAbaxRCtpd87bHN53veolNO26ILjFzJg9vnTzHbHCjReH7OW3zMUm3_Zga38PGwOMfzWkoLcpcPVQpmQgc-1gevbaO_0Cbfv5S9iLkni8zJ2LxYS3-fMgR5FiIkcb2I6P8xZkGEmJME-Rbxl7Z6x2G4GqgPqPNatjjDhbDQfuebbxkqHHjYzzdFUKv9QSwAVDt_LandiIsvdrws1sNMFz7DT"/>
+<img alt="Logo de equipos de cocina" class="h-12 w-auto brand-tint grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS1OphL-vOc1BQnp4WUPSluW7fLssQSMf1vJTIaR0b4NbQ56_QwmpIEVnNzJ0Tzxs49MZxOb0ySG1KldSf7F4AgPX2SQVD2cwmFW67Fbt0bkHGtvURnDeJVERbYP8OonI89AyIqi6R6Uny3JDEbXd9Fydnaou3Gtc49AbCGcDShajUNQvmCNhYzPfItybRIgbV8G3IZ9oDfFxcoD3i2tdd4t2c5O4L0zkaXZmr47CuS630ROwApK5xeyt26lKg158gye98a-Lhj6BE"/>
+<img alt="Logo de ingeniería técnica" class="h-12 w-auto brand-tint grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5znNA8pIY9OUDj_R_jy2JZlD5aX3q5TPoFEOpmu5sdrKg4hxuuZeefIjdCnhva0DDXW2Knw9uOwF71Gc2vOt3XGpktDojvN_cT9ChOpC2nhGyl0FTJsYw1oOFSEp8Ha5A7u6eBXU6AF5uAewzr8PBhj7IRsFqjurmrqr1J5NxBnMVtM6v4guoSWTQLwFIE_DbFDynoLPyKudbTKnCaSj7JmRT8b7svV93qvRLaMeGzW60GgcQEPyjNeMHMn1cjlvFzFBEgu2TShWo"/>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-xl bg-white">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-sm">Servicios Especializados</h2>
+<div class="h-1 w-20 reliability-meter mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-lg">
+<!-- Service Card 1 -->
+<div class="group bg-surface-container-lowest p-lg border border-outline-variant rounded-xl hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="w-16 h-16 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">build_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Mantenimiento Preventivo</h3>
+<p class="text-on-surface-variant font-body-md mb-md">Mantenga su operación en marcha con inspecciones programadas y reemplazo proactivo de piezas antes de que ocurran fallas.</p>
+<a class="text-primary font-bold flex items-center gap-xs hover:gap-sm transition-all" href="#">
+                            Saber más <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card 2 -->
+<div class="group bg-surface-container-lowest p-lg border border-outline-variant rounded-xl hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="w-16 h-16 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Soporte Correctivo</h3>
+<p class="text-on-surface-variant font-body-md mb-md">Respuesta rápida ante fallas críticas. Nuestros técnicos restauran sus equipos según especificaciones OEM en tiempo récord.</p>
+<a class="text-primary font-bold flex items-center gap-xs hover:gap-sm transition-all" href="#">
+                            Saber más <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card 3 -->
+<div class="group bg-surface-container-lowest p-lg border border-outline-variant rounded-xl hover:border-primary transition-all duration-300 hover:shadow-lg">
+<div class="w-16 h-16 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Excelencia Técnica</h3>
+<p class="text-on-surface-variant font-body-md mb-md">Certificación y capacitación autorizada para el personal sobre el manejo correcto y optimización del rendimiento de los equipos.</p>
+<a class="text-primary font-bold flex items-center gap-xs hover:gap-sm transition-all" href="#">
+                            Saber más <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Success Gallery -->
+<section class="py-xl bg-surface-container-high">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-xl">Resultados que Hablan por Sí Solos</h2>
+<div class="grid md:grid-cols-2 gap-lg">
+<!-- Before/After 1 -->
+<div class="flex flex-col gap-sm">
+<div class="relative overflow-hidden rounded-xl border border-outline-variant bg-white">
+<div class="grid grid-cols-2">
+<div class="relative">
+<img alt="Condensador industrial sucio y descuidado" class="w-full h-80 object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Z8Y63JCwILAVjXrr2GbiJpJgZxFMeJcJ449qIHmL7z_TrCHk3igE5BMGSaCmv5m71uIsYeX17CEyXEba7pNPUbXcL3iVPWCw-nP0i6LRgUCDcGBKeJOG51oBzdv9CxkIe_TK8lpgcC6AsdDJEylra8RgS-D7OEe9Zn9BgSQHjYGkwemmAjFuK_RuqirqDqRtcJQdzArXVl2dEnOeF_mvgBHqoJeNGIgOE99OHeqoKBxl-E_HLujbJBLqWG_cNHLX4oraRHgS_xnm"/>
+<span class="absolute top-4 left-4 bg-error text-white px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Antes</span>
+</div>
+<div class="relative">
+<img alt="Condensador industrial limpio y restaurado" class="w-full h-80 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU25Dgz2mF7mNouyL3iDopR7SNfQftLTalxAmrNceh1zxJ5624i1yReTkTUhqo2OR8hnBt7Yp2pGeshIh40fF_I_Fyd11e5Npj96LZdb3R9qeR_T5E5gZjCD2lj8VZopJ8KqajwDqUG6fe6nEVhMzcPn7CXmNMYbDW7UaKomOFmZA5MPkiUApy-geENvh92Wx-lEwTCc-yPS12yQhcKZophzM5RdqHiOM1Ss2t4QZ3X5ATWPZdZLPAec1slYSlaCQdL5sWbWUOJpDr"/>
+<span class="absolute top-4 left-4 bg-primary text-white px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Después</span>
+</div>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">Restauración Profunda de Compresores y Condensadores</p>
+</div>
+<!-- Before/After 2 -->
+<div class="flex flex-col gap-sm">
+<div class="relative overflow-hidden rounded-xl border border-outline-variant bg-white">
+<div class="grid grid-cols-2">
+<div class="relative">
+<img alt="Interior de cámara frigorífica con escarcha y daños" class="w-full h-80 object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWkJyFAEgb84izWtjRI2irAwBDpm77kC6BUjX4-27jn4nyynJ0kFx6idY0ayrFJ3tqPtUojh7pWaZiwwhN1Qe2BhuwtdJJYqxQIEUY4Xe2jiReOTus9vsP6HO7BKnsVq0-5R0UxfF_upupLuDUSLjqYjTdHQrSNIveEN72YWGlWzoKagPt-nIKHgGUlQhmiU9CWs-9nwObhM5VHvS4vObxb-iV3G7vjs7Ls3g65bUynOx4JDF5HvCQCceKNFOLO5_DLG_F_o6WTbZn"/>
+<span class="absolute top-4 left-4 bg-error text-white px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Antes</span>
+</div>
+<div class="relative">
+<img alt="Interior de cámara frigorífica optimizada y sellada" class="w-full h-80 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2wRgQQtvUxbVFa3EEur8Oo_jdKZIibr-pBiHbUnGDDDpgq9zid4gym5L4QbH1HAJ8YLiW0i7IpKelMYLNEeQDWNJogo_vA9ptkfAdv-bf00FELSQLJYr1VdOk7cUNkqnaz6E9SkwS0icvPr5uP7wiwSjlt8cLzHb2bGpriClbxykQygZIcmlCF2CCkcOqMucKawFx1WqVTuAoKowkFUrE6PWJiuIwGyaImYQdWVkZFhQXrRQCooZZUEaRaii73gaqq2MISq7vMAZ0"/>
+<span class="absolute top-4 left-4 bg-primary text-white px-md py-xs rounded-full font-label-sm text-label-sm uppercase">Después</span>
+</div>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">Optimización de Cadena de Frío y Cambio de Sellos</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Section -->
+<section class="py-xl bg-white">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row items-center gap-xl">
+<div class="w-full md:w-1/2 relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 reliability-meter opacity-20 -z-10 rounded-full"></div>
+<img alt="Técnico especialista reparando panel electrónico de horno industrial" class="rounded-xl shadow-lg w-full h-auto object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvm_v8V5jcSRDZUdd5TAqymMetHtA1Y_DN9CmJ4sygn9aLM0nsQh2PV0eboUiCWYE8PDKyGBVRI79YMl0zZ47JWZ_5cHY88lnGHCxeA3OgIOz_JxEfp3y-5oDS_WIO6tmr7vzE51pbqTjFFK3VYiuSocDFw2EmoP7bqAGu3J9xFwdGnPDXeXmcU9e4ci9eBdg-xCTB5g8rvPbG4xLxSBNlTNWYVJE2VK-3OT2r40JZLi4KSMD8xQJvTGYJJJ6bVxPLsJkuHd_NatE"/>
+<div class="absolute -bottom-6 -right-6 bg-primary-container p-md rounded shadow-xl">
+<span class="text-white font-headline-md block">Más de 15 Años</span>
+<span class="text-primary-fixed font-label-sm">Experiencia en la Industria</span>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-md">Ingeniería Aplicada a su Operación</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                            Nuestro equipo no solo repara síntomas; diagnosticamos la causa raíz de las fallas utilizando telemetría avanzada y principios de ingeniería mecánica.
+                        </p>
+<ul class="space-y-md">
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<strong class="text-on-surface block font-bold">Técnicos Certificados</strong>
+<span class="text-on-surface-variant">Especialistas formados por fabricantes para equipos Rational, Hobart y True.</span>
+</div>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<strong class="text-on-surface block font-bold">Repuestos Originales OEM</strong>
+<span class="text-on-surface-variant">Utilizamos únicamente componentes genuinos para garantizar la fiabilidad a largo plazo.</span>
+</div>
+</li>
+<li class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<strong class="text-on-surface block font-bold">Amplia Cobertura</strong>
+<span class="text-on-surface-variant">Redes regionales de soporte técnico para cadenas de hoteles y restaurantes.</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-xl">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="bg-primary-container rounded-xl p-xl text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px] absolute -right-20 -bottom-20 text-white">engineering</span>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-xl text-headline-xl text-white mb-md">¿Listo para Blindar su Cadena de Frío?</h2>
+<p class="text-primary-fixed font-body-lg text-body-lg mb-lg max-w-2xl mx-auto">
+                            No espere a que una avería detenga su servicio. Contáctenos hoy mismo para un diagnóstico gratuito de su equipamiento industrial.
+                        </p>
+<div class="flex flex-wrap justify-center gap-md">
+<button class="bg-white text-primary px-lg py-md rounded-lg font-bold hover:bg-surface-container-lowest transition-all">
+                                Solicitar Servicio
+                            </button>
+<a class="bg-secondary text-white px-lg py-md rounded-lg font-bold hover:bg-secondary-fixed-variant transition-all flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined">chat</span>
+                                Soporte vía WhatsApp
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary w-full px-gutter py-lg flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<div class="font-headline-md text-headline-md font-bold text-on-tertiary">KitchenServ</div>
+<p class="text-on-tertiary text-center md:text-left opacity-70 font-label-sm text-label-sm">
+                © 2024 KitchenServ Industrial. Todos los derechos reservados. Fiabilidad y precisión para cocinas comerciales.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="text-tertiary-fixed-dim font-medium hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="#">Política de Privacidad</a>
+<a class="text-tertiary-fixed-dim font-medium hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="#">Términos de Servicio</a>
+<a class="text-tertiary-fixed-dim font-medium hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="#">Documentación Técnica</a>
+<a class="text-tertiary-fixed-dim font-medium hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="#">Contacto</a>
+<a class="text-tertiary-fixed-dim font-medium hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="#">Oportunidades de Empleo</a>
+</div>
+</footer>
+</body></html>

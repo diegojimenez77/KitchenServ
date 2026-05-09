@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KitchenServ | Expertos en Mantenimiento Industrial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt="KitchenServ Logo"
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <div class="hero__overlay purple-overlay"></div>
+          <img
+            class="hero__img"
+            alt=""
+            src="../../img/kitch.png"
+          />
+        </div>
+        <div class="hero__content">
+          <div class="max-w-3xl">
+            <h1 class="heading-xl hero__headline" id="hero-title">
+              Reparación y Mantenimiento Experto para Cocinas Industriales
+            </h1>
+            <p class="body-lg hero__lede">
+              Garantizamos la fiabilidad de su cadena de frío y líneas de cocción. Brindamos soporte a las mejores marcas de la industria con maestría técnica y discreción profesional.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary-light" href="solicitud.html">Solicitar Servicio</a>
+              <button type="button" class="btn btn--outline-light" data-kitchenserv-whatsapp>
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                Soporte vía WhatsApp
+              </button>
+            </div>
+            <p class="hero__auth-links">
+              <a href="login-cliente.html">Iniciar sesión</a>
+              <span aria-hidden="true">·</span>
+              <a href="registro-cliente.html">Registro</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section brands" aria-labelledby="brands-heading">
+        <div class="container">
+          <p class="label-sm text-center brands__label" id="brands-heading">
+            Socios Técnicos de Confianza
+          </p>
+          <div class="brands__logos">
+            <img
+              class="brand-tint"
+              alt="Logo corporativo industrial"
+              src="../../img/Rational_AG-Logo.wine.png"
+            />
+            <img
+              class="brand-tint"
+              alt="Logo de refrigeración comercial"
+              src="../../img/hoshizaki-600x167-1.png"
+            />
+            <img
+              class="brand-tint"
+              alt="Logo de equipos de cocina"
+              src="../../img/2365.png"
+            />
+            <img
+              class="brand-tint"
+              alt="Logo de ingeniería técnica"
+              src="../../img/truerefrigeration.png"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="services__intro">
+            <h2 class="heading-lg" id="services-heading">Servicios Especializados</h2>
+            <div class="services__accent reliability-meter" role="presentation"></div>
+          </div>
+          <div class="services__grid">
+            <article class="service-card">
+              <div class="service-card__icon-wrap">
+                <span class="material-symbols-outlined icon-4xl" aria-hidden="true">build_circle</span>
+              </div>
+              <h3 class="heading-md service-card__title">Mantenimiento Preventivo</h3>
+              <p class="service-card__text">
+                Mantenga su operación en marcha con inspecciones programadas y reemplazo proactivo de piezas antes de que ocurran fallas.
+              </p>
+              <a class="service-card__link" href="#">
+                Saber más
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+            <article class="service-card">
+              <div class="service-card__icon-wrap">
+                <span class="material-symbols-outlined icon-4xl" aria-hidden="true">bolt</span>
+              </div>
+              <h3 class="heading-md service-card__title">Soporte Correctivo</h3>
+              <p class="service-card__text">
+                Respuesta rápida ante fallas críticas. Nuestros técnicos restauran sus equipos según especificaciones OEM en tiempo récord.
+              </p>
+              <a class="service-card__link" href="#">
+                Saber más
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+            <article class="service-card">
+              <div class="service-card__icon-wrap">
+                <span class="material-symbols-outlined icon-4xl" aria-hidden="true">verified</span>
+              </div>
+              <h3 class="heading-md service-card__title">Excelencia Técnica</h3>
+              <p class="service-card__text">
+                Certificación y capacitación autorizada para el personal sobre el manejo correcto y optimización del rendimiento de los equipos.
+              </p>
+              <a class="service-card__link" href="#">
+                Saber más
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <h2 class="heading-lg gallery__title" id="gallery-heading">Resultados que Hablan por Sí Solos</h2>
+          <div class="gallery__grid">
+            <div class="gallery-item">
+              <div class="gallery-item__frame">
+                <div class="gallery-item__split">
+                  <div class="gallery-item__cell">
+                    <img
+                      class="gallery-item__img gallery-item__img--before"
+                      alt="Condensador industrial sucio y descuidado"
+                      src="../../img/a.png"
+                    />
+                    <span class="gallery-item__badge gallery-item__badge--before">Antes</span>
+                  </div>
+                  <div class="gallery-item__cell">
+                    <img
+                      class="gallery-item__img"
+                      alt="Condensador industrial limpio y restaurado"
+                      src="../../img/AC.png"
+                    />
+                    <span class="gallery-item__badge gallery-item__badge--after">Después</span>
+                  </div>
+                </div>
+              </div>
+              <p class="heading-md gallery-item__caption">Restauración Profunda de Compresores y Condensadores</p>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-item__frame">
+                <div class="gallery-item__split">
+                  <div class="gallery-item__cell">
+                    <img
+                      class="gallery-item__img gallery-item__img--before"
+                      alt="Interior de cámara frigorífica con escarcha y daños"
+                      src="../../img/Fridge.png"
+                    />
+                    <span class="gallery-item__badge gallery-item__badge--before">Antes</span>
+                  </div>
+                  <div class="gallery-item__cell">
+                    <img
+                      class="gallery-item__img"
+                      alt="Interior de cámara frigorífica optimizada y sellada"
+                      src="../../img/AC3.png"
+                    />
+                    <span class="gallery-item__badge gallery-item__badge--after">Después</span>
+                  </div>
+                </div>
+              </div>
+              <p class="heading-md gallery-item__caption">Optimización de Cadena de Frío y Cambio de Sellos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section technical" aria-labelledby="technical-heading">
+        <div class="container">
+          <div class="technical__layout">
+            <div class="technical__media">
+              <div class="technical__blob reliability-meter" aria-hidden="true"></div>
+              <img
+                class="technical__photo"
+                alt="Técnico especialista reparando panel electrónico de horno industrial"
+                src="../../img/oven2.png"
+              />
+              <aside class="technical__badge">
+                <span class="technical__badge-line1">Más de 15 Años</span>
+                <span class="technical__badge-line2">Experiencia en la Industria</span>
+              </aside>
+            </div>
+            <div class="technical__copy">
+              <h2 class="heading-lg" id="technical-heading">Ingeniería Aplicada a su Operación</h2>
+              <p class="body-lg">
+                Nuestro equipo no solo repara síntomas; diagnosticamos la causa raíz de las fallas utilizando telemetría avanzada y principios de ingeniería mecánica.
+              </p>
+              <ul class="feature-list">
+                <li class="feature-list__item">
+                  <span class="material-symbols-outlined material-symbols-outlined--filled" aria-hidden="true">check_circle</span>
+                  <div>
+                    <strong>Técnicos Certificados</strong>
+                    <span>Especialistas formados por fabricantes para equipos Rational, Hobart y True.</span>
+                  </div>
+                </li>
+                <li class="feature-list__item">
+                  <span class="material-symbols-outlined material-symbols-outlined--filled" aria-hidden="true">check_circle</span>
+                  <div>
+                    <strong>Repuestos Originales OEM</strong>
+                    <span>Utilizamos únicamente componentes genuinos para garantizar la fiabilidad a largo plazo.</span>
+                  </div>
+                </li>
+                <li class="feature-list__item">
+                  <span class="material-symbols-outlined material-symbols-outlined--filled" aria-hidden="true">check_circle</span>
+                  <div>
+                    <strong>Amplia Cobertura</strong>
+                    <span>Redes regionales de soporte técnico para cadenas de hoteles y restaurantes.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-heading">
+        <div class="container">
+          <div class="cta-block">
+            <span class="material-symbols-outlined cta-block__bg-icon" aria-hidden="true">engineering</span>
+            <div class="cta-block__inner">
+              <h2 class="heading-xl" id="cta-heading">¿Listo para Blindar su Cadena de Frío?</h2>
+              <p class="body-lg">
+                No espere a que una avería detenga su servicio. Contáctenos hoy mismo para un diagnóstico gratuito de su equipamiento industrial.
+              </p>
+              <div class="cta-block__actions">
+                <a class="btn btn--primary-light" href="solicitud.html">Solicitar Servicio</a>
+                <a class="btn btn--outline-light" href="registro-cliente.html">Registrarse como cliente</a>
+                <a class="btn btn--whatsapp" href="#" data-kitchenserv-whatsapp>
+                  <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                  Soporte vía WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="site-footer">
+        <div class="site-footer__meta">
+          <div class="site-footer__brand">KitchenServ</div>
+          <p class="site-footer__copy">
+            © 2026 KitchenServ Industrial. Todos los derechos reservados. Fiabilidad y precisión para cocinas comerciales.
+          </p>
+        </div>
+        <nav class="site-footer__links" aria-label="Pie de página">
+          <a href="login-cliente.html">Iniciar sesión</a>
+          <a href="registro-cliente.html">Registro de clientes</a>
+          <a href="login-administrador.html">Acceso administrador</a>
+          <a href="login-tecnico.html">Acceso técnico</a>
+          <a href="panel-contador.html">Acceso contador</a>
+          <a href="#">Política de Privacidad</a>
+          <a href="#">Términos de Servicio</a>
+          <a href="#">Documentación Técnica</a>
+          <a href="#">Contacto</a>
+          <a href="#">Oportunidades de Empleo</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

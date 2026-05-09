@@ -1,0 +1,211 @@
+/*
+  Marco de página: equivalente al mock Tailwind
+  Design/Solicitud PDF/stitch_kitchenserv_repair_services (1)/code.html
+  Tokens: superficie #f3f4f5 / #f8f9fa, primary #2e0052, secondary #7846aa, borde #cec3d3
+*/
+
+:root {
+  --ks-preview-primary: #2e0052;
+  --ks-preview-secondary: #7846aa;
+  --ks-preview-surface-low: #f3f4f5;
+  --ks-preview-bg: #f8f9fa;
+  --ks-preview-outline: #cec3d3;
+  --ks-preview-on-variant: #4c4451;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.preview-doc-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #191c1d;
+  background: var(--ks-preview-surface-low);
+}
+
+.preview-doc-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 12px 32px;
+}
+
+@media (min-width: 768px) {
+  .preview-doc-shell {
+    padding: 12px 24px 48px;
+  }
+}
+
+/* Barra tipo header del mock (no imprime) */
+.preview-doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--ks-preview-outline);
+  background: #fff;
+}
+
+.preview-doc-brand {
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ks-preview-primary);
+  letter-spacing: -0.02em;
+}
+
+.preview-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-doc-note {
+  width: 100%;
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ks-preview-on-variant);
+}
+
+.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.preview-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.preview-btn--ghost {
+  background: transparent;
+  color: var(--ks-preview-on-variant);
+  border: 1px solid var(--ks-preview-outline);
+}
+
+.preview-btn--ghost:hover:not(:disabled) {
+  border-color: var(--ks-preview-primary);
+  color: var(--ks-preview-primary);
+}
+
+.preview-btn--primary {
+  background: var(--ks-preview-primary);
+  color: #fff;
+}
+
+.preview-btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* A la derecha de Descargar: envío (estilo destacado tipo acento sobre blanco) */
+.preview-btn--send {
+  background: #fff;
+  color: var(--ks-preview-primary);
+  border: 2px solid var(--ks-preview-primary);
+  box-sizing: border-box;
+}
+
+.preview-btn--send:hover:not(:disabled) {
+  background: #f9f7fc;
+}
+
+.preview-send-feedback {
+  width: 100%;
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  border-radius: 4px;
+  border: 1px solid var(--ks-preview-outline);
+  background: #fff;
+}
+
+.preview-send-feedback--warn {
+  border-color: #ba1a1a;
+  background: #ffdad6;
+  color: #410002;
+}
+
+.preview-send-feedback--ok {
+  border-color: #1b5e20;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.preview-material {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Área tipo “print-container” del mock: ancho alineado con A4 (~720px útil) */
+#kitchenserv-print-snapshot-root.preview-doc-mount-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#kitchenserv-print-snapshot-root.preview-doc-mount-wrap > .kitchenserv-print-inner {
+  margin: 0;
+  padding: 10px;
+  background: var(--ks-preview-bg);
+}
+
+.preview-doc-error {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid #ba1a1a;
+  border-radius: 4px;
+  background: #ffdad6;
+  color: #410002;
+}
+
+.preview-doc-error p {
+  margin: 0 0 12px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body.preview-doc-body {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .preview-doc-shell {
+    padding: 0;
+    max-width: none;
+  }
+
+  #kitchenserv-print-snapshot-root.preview-doc-mount-wrap {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Detalle de servicio | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt=""
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="form-page">
+      <div class="container" style="max-width: 960px">
+        <div class="form-page__toolbar">
+          <a class="form-back" href="panel-administrador.html">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Volver al panel
+          </a>
+          <h1 class="heading-lg form-page__title">Detalle de servicio</h1>
+        </div>
+
+        <nav class="panel-nav" aria-label="Módulos internos">
+          <a href="panel-administrador.html">Servicios</a>
+          <a href="admin-clientes.html">Clientes y ubicaciones</a>
+          <a href="admin-equipos.html">Equipos</a>
+          <a href="admin-inventario.html">Inventario</a>
+          <a href="panel-contador.html">Finanzas</a>
+          <a href="admin-nomina.html">Nómina</a>
+        </nav>
+
+        <section class="form-card">
+          <p class="body-lg" style="margin-top: 0">
+            Sesión:
+            <strong id="admin-servicio-session">—</strong>
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-md)">
+            <button type="button" class="btn btn--primary-fill" id="btn-admin-servicio-logout">Cerrar sesión</button>
+          </div>
+        </section>
+
+        <div id="admin-servicio-banner" class="registro-status" hidden></div>
+
+        <div id="admin-servicio-root" class="form-card" style="margin-top: var(--space-md)"></div>
+      </div>
+    </main>
+
+    <script defer src="js/supabase-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/solicitudPdfDesign.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script defer src="js/solicitudPdfRender.js"></script>
+    <script type="module" src="js/admin-servicio.js"></script>
+  </body>
+</html>

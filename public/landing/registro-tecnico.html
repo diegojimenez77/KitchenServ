@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Registro de técnicos | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt="KitchenServ Logo"
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-layout">
+      <div class="auth-layout__inner">
+        <div class="auth-brand">
+          <div class="auth-brand__mark" aria-hidden="true">
+            <span class="material-symbols-outlined" style="font-size: 2rem; color: var(--color-white)"
+              >handyman</span
+            >
+          </div>
+          <p class="auth-brand__title">KITCHENSERV</p>
+          <p class="auth-brand__subtitle">Equipo técnico</p>
+        </div>
+
+        <section class="auth-card" aria-labelledby="registro-tecnico-titulo">
+          <div class="auth-card__head">
+            <h1 id="registro-tecnico-titulo">Alta de técnico de campo</h1>
+            <p>
+              Crea tu cuenta con correo corporativo o el email facilitado por operaciones. Podrás acceder a los servicios
+              que te asignen.
+            </p>
+          </div>
+
+          <div class="auth-demo auth-demo--admin" role="note">
+            <h2>Operación</h2>
+            <p>
+              En producción conviene validar altas desde administración o con dominios permitidos. RLS debe limitar cada
+              técnico a sus servicios asignados.
+            </p>
+          </div>
+
+          <div id="registro-tecnico-status" class="registro-status" hidden></div>
+
+          <form id="registro-tecnico-form" novalidate>
+            <div class="auth-fields-stack">
+              <div class="field field--dense">
+                <label for="nombre-tecnico">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre-tecnico"
+                  name="nombre_completo"
+                  autocomplete="name"
+                  placeholder="Nombre y apellidos"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="especialidad">Especialidad / línea (opcional)</label>
+                <input
+                  type="text"
+                  id="especialidad"
+                  name="especialidad"
+                  placeholder="Refrigeración, cocción, etc."
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="email-tecnico-reg">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email-tecnico-reg"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="tu.nombre@kitchenserv.com"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="tel-tecnico">Teléfono</label>
+                <input type="tel" id="tel-tecnico" name="telefono" autocomplete="tel" placeholder="Incluye LADA" />
+              </div>
+              <div class="field field--dense">
+                <label for="pass-tecnico">Contraseña</label>
+                <input
+                  type="password"
+                  id="pass-tecnico"
+                  name="password"
+                  autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="pass-tecnico-2">Confirmar contraseña</label>
+                <input
+                  type="password"
+                  id="pass-tecnico-2"
+                  name="password_confirm"
+                  autocomplete="new-password"
+                  placeholder="Repite la contraseña"
+                  minlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="checkbox-field">
+              <input type="checkbox" id="acepto-tecnico" name="acepto" required />
+              <label for="acepto-tecnico">
+                Confirmo que soy técnico autorizado y acepto el tratamiento de datos conforme a la
+                <a href="#">política de privacidad</a>.
+              </label>
+            </div>
+
+            <div style="margin-top: var(--space-lg)">
+              <button type="submit" class="btn btn--primary-fill" id="btn-registro-tecnico-submit">
+                Solicitar alta
+              </button>
+            </div>
+          </form>
+
+          <div class="auth-footer-links">
+            <p>
+              ¿Ya tienes cuenta?
+              <a href="login-tecnico.html">Login técnicos</a>
+            </p>
+            <div class="auth-footer-links__secondary">
+              <a class="auth-back-link" href="index.html">
+                <span class="material-symbols-outlined" style="font-size: 14px" aria-hidden="true">arrow_back</span>
+                Volver al inicio
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="auth-page-footer">
+          <p>© 2026 KitchenServ Industrial. Equipo técnico.</p>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/registro-tecnico.js"></script>
+  </body>
+</html>

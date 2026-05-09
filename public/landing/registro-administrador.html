@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Alta de administrador | KitchenServ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">
+          <img
+            class="site-header__logo"
+            alt="KitchenServ Logo"
+            src="../../Design/kitchenserv_logo/onlylogo.png"
+            width="40"
+            height="40"
+          />
+          <span class="site-header__title">KitchenServ</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="material-symbols-outlined icon-3xl" aria-hidden="true">menu</span>
+          <span class="visually-hidden">Abrir menú</span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Principal">
+          <div class="mobile-menu__inner">
+            <a class="mobile-menu__link" href="solicitud.html">Solicitud rápida</a>
+            <a class="mobile-menu__link" href="login-cliente.html">Login de clientes</a>
+            <a class="mobile-menu__link" href="login-administrador.html">Administrador</a>
+            <a class="mobile-menu__link" href="login-tecnico.html">Login técnicos</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-layout">
+      <div class="auth-layout__inner">
+        <div class="auth-brand">
+          <div class="auth-brand__mark" aria-hidden="true">
+            <span class="material-symbols-outlined" style="font-size: 2rem; color: var(--color-white)"
+              >badge</span
+            >
+          </div>
+          <p class="auth-brand__title">KITCHENSERV</p>
+          <p class="auth-brand__subtitle">Administración</p>
+        </div>
+
+        <section class="auth-card" aria-labelledby="registro-admin-titulo">
+          <div class="auth-card__head">
+            <h1 id="registro-admin-titulo">Alta de administrador</h1>
+            <p>
+              Crea credenciales para personal interno que gestionará servicios y configuración. Usa correo corporativo.
+            </p>
+          </div>
+
+          <div class="auth-demo auth-demo--admin" role="note">
+            <h2>Importante</h2>
+            <p>
+              En entornos reales limita este flujo (solo invitaciones, dominio de correo o deshabilitar registro abierto).
+              Los permisos finales deben validarse con RLS y políticas en Supabase.
+            </p>
+          </div>
+
+          <div id="registro-admin-status" class="registro-status" hidden></div>
+
+          <form id="registro-administrador-form" novalidate>
+            <div class="auth-fields-stack">
+              <div class="field field--dense">
+                <label for="nombre-completo">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre-completo"
+                  name="nombre_completo"
+                  autocomplete="name"
+                  placeholder="Nombre y apellidos"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="cargo">Cargo o área (opcional)</label>
+                <input type="text" id="cargo" name="cargo" autocomplete="organization-title" placeholder="p. ej. Operaciones" />
+              </div>
+              <div class="field field--dense">
+                <label for="email-admin-reg">Correo institucional</label>
+                <input
+                  type="email"
+                  id="email-admin-reg"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="tu.nombre@kitchenserv.com"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="telefono-admin">Teléfono</label>
+                <input
+                  type="tel"
+                  id="telefono-admin"
+                  name="telefono"
+                  autocomplete="tel"
+                  placeholder="Incluye LADA"
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="password-admin-reg">Contraseña</label>
+                <input
+                  type="password"
+                  id="password-admin-reg"
+                  name="password"
+                  autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="password-admin-confirm">Confirmar contraseña</label>
+                <input
+                  type="password"
+                  id="password-admin-confirm"
+                  name="password_confirm"
+                  autocomplete="new-password"
+                  placeholder="Repite la contraseña"
+                  minlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="checkbox-field">
+              <input type="checkbox" id="acepto-admin" name="acepto" required />
+              <label for="acepto-admin">
+                Confirmo que pertenezco al equipo autorizado y acepto el uso de datos conforme a políticas internas y la
+                <a href="#">política de privacidad</a>.
+              </label>
+            </div>
+
+            <div style="margin-top: var(--space-lg)">
+              <button type="submit" class="btn btn--primary-fill" id="btn-registro-admin-submit">
+                Solicitar alta
+              </button>
+            </div>
+          </form>
+
+          <div class="auth-footer-links">
+            <p>
+              ¿Ya tienes cuenta?
+              <a href="login-administrador.html">Entrar al panel</a>
+            </p>
+            <div class="auth-footer-links__secondary">
+              <p style="margin-bottom: var(--space-sm)">
+                <a href="login-cliente.html">Acceso clientes</a>
+              </p>
+              <a class="auth-back-link" href="index.html">
+                <span class="material-symbols-outlined" style="font-size: 14px" aria-hidden="true">arrow_back</span>
+                Volver al inicio
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="auth-page-footer">
+          <p>© 2026 KitchenServ Industrial. Uso interno.</p>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/registro-administrador.js"></script>
+  </body>
+</html>
