@@ -1,0 +1,34 @@
+# Aplica migraciones de supabase/migrations al proyecto remoto al fusionar en main.
+# Secretos en el repo GitHub → Settings → Secrets and variables → Actions:
+#   SUPABASE_ACCESS_TOKEN  → https://supabase.com/dashboard/account/tokens
+#   SUPABASE_PROJECT_REF   → ID del proyecto (URL del dashboard: .../project/<ref>)
+#   SUPABASE_DB_PASSWORD   → Project Settings → Database → Database password
+name: Supabase migraciones
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/config.toml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Enlazar proyecto remoto
+        run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" -p "$SUPABASE_DB_PASSWORD" --yes
+
+      - name: Aplicar migraciones (db push)
+        run: supabase db push -p "$SUPABASE_DB_PASSWORD" --yes
