@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Registro de técnicos | KitchenServ</title>
+    <title>Alta de administrador | KitchenServ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +24,7 @@
           <img
             class="site-header__logo"
             alt="KitchenServ Logo"
-            src="../../Design/kitchenserv_logo/onlylogo.png"
+            src="Design/kitchenserv_logo/onlylogo.png"
             width="40"
             height="40"
           />
@@ -56,39 +56,38 @@
         <div class="auth-brand">
           <div class="auth-brand__mark" aria-hidden="true">
             <span class="material-symbols-outlined" style="font-size: 2rem; color: var(--color-white)"
-              >handyman</span
+              >badge</span
             >
           </div>
           <p class="auth-brand__title">KITCHENSERV</p>
-          <p class="auth-brand__subtitle">Equipo técnico</p>
+          <p class="auth-brand__subtitle">Administración</p>
         </div>
 
-        <section class="auth-card" aria-labelledby="registro-tecnico-titulo">
+        <section class="auth-card" aria-labelledby="registro-admin-titulo">
           <div class="auth-card__head">
-            <h1 id="registro-tecnico-titulo">Alta de técnico de campo</h1>
+            <h1 id="registro-admin-titulo">Alta de administrador</h1>
             <p>
-              Crea tu cuenta con correo corporativo o el email facilitado por operaciones. Podrás acceder a los servicios
-              que te asignen.
+              Crea credenciales para personal interno que gestionará servicios y configuración. Usa correo corporativo.
             </p>
           </div>
 
           <div class="auth-demo auth-demo--admin" role="note">
-            <h2>Operación</h2>
+            <h2>Importante</h2>
             <p>
-              En producción conviene validar altas desde administración o con dominios permitidos. RLS debe limitar cada
-              técnico a sus servicios asignados.
+              En entornos reales limita este flujo (solo invitaciones, dominio de correo o deshabilitar registro abierto).
+              Los permisos finales deben validarse con RLS y políticas en Supabase.
             </p>
           </div>
 
-          <div id="registro-tecnico-status" class="registro-status" hidden></div>
+          <div id="registro-admin-status" class="registro-status" hidden></div>
 
-          <form id="registro-tecnico-form" novalidate>
+          <form id="registro-administrador-form" novalidate>
             <div class="auth-fields-stack">
               <div class="field field--dense">
-                <label for="nombre-tecnico">Nombre completo</label>
+                <label for="nombre-completo">Nombre completo</label>
                 <input
                   type="text"
-                  id="nombre-tecnico"
+                  id="nombre-completo"
                   name="nombre_completo"
                   autocomplete="name"
                   placeholder="Nombre y apellidos"
@@ -96,19 +95,14 @@
                 />
               </div>
               <div class="field field--dense">
-                <label for="especialidad">Especialidad / línea (opcional)</label>
-                <input
-                  type="text"
-                  id="especialidad"
-                  name="especialidad"
-                  placeholder="Refrigeración, cocción, etc."
-                />
+                <label for="cargo">Cargo o área (opcional)</label>
+                <input type="text" id="cargo" name="cargo" autocomplete="organization-title" placeholder="p. ej. Operaciones" />
               </div>
               <div class="field field--dense">
-                <label for="email-tecnico-reg">Correo electrónico</label>
+                <label for="email-admin-reg">Correo institucional</label>
                 <input
                   type="email"
-                  id="email-tecnico-reg"
+                  id="email-admin-reg"
                   name="email"
                   autocomplete="email"
                   placeholder="tu.nombre@kitchenserv.com"
@@ -116,14 +110,20 @@
                 />
               </div>
               <div class="field field--dense">
-                <label for="tel-tecnico">Teléfono</label>
-                <input type="tel" id="tel-tecnico" name="telefono" autocomplete="tel" placeholder="Incluye LADA" />
+                <label for="telefono-admin">Teléfono</label>
+                <input
+                  type="tel"
+                  id="telefono-admin"
+                  name="telefono"
+                  autocomplete="tel"
+                  placeholder="Incluye LADA"
+                />
               </div>
               <div class="field field--dense">
-                <label for="pass-tecnico">Contraseña</label>
+                <label for="password-admin-reg">Contraseña</label>
                 <input
                   type="password"
-                  id="pass-tecnico"
+                  id="password-admin-reg"
                   name="password"
                   autocomplete="new-password"
                   placeholder="Mínimo 8 caracteres"
@@ -132,10 +132,10 @@
                 />
               </div>
               <div class="field field--dense">
-                <label for="pass-tecnico-2">Confirmar contraseña</label>
+                <label for="password-admin-confirm">Confirmar contraseña</label>
                 <input
                   type="password"
-                  id="pass-tecnico-2"
+                  id="password-admin-confirm"
                   name="password_confirm"
                   autocomplete="new-password"
                   placeholder="Repite la contraseña"
@@ -146,15 +146,15 @@
             </div>
 
             <div class="checkbox-field">
-              <input type="checkbox" id="acepto-tecnico" name="acepto" required />
-              <label for="acepto-tecnico">
-                Confirmo que soy técnico autorizado y acepto el tratamiento de datos conforme a la
+              <input type="checkbox" id="acepto-admin" name="acepto" required />
+              <label for="acepto-admin">
+                Confirmo que pertenezco al equipo autorizado y acepto el uso de datos conforme a políticas internas y la
                 <a href="#">política de privacidad</a>.
               </label>
             </div>
 
             <div style="margin-top: var(--space-lg)">
-              <button type="submit" class="btn btn--primary-fill" id="btn-registro-tecnico-submit">
+              <button type="submit" class="btn btn--primary-fill" id="btn-registro-admin-submit">
                 Solicitar alta
               </button>
             </div>
@@ -163,9 +163,12 @@
           <div class="auth-footer-links">
             <p>
               ¿Ya tienes cuenta?
-              <a href="login-tecnico.html">Login técnicos</a>
+              <a href="login-administrador.html">Entrar al panel</a>
             </p>
             <div class="auth-footer-links__secondary">
+              <p style="margin-bottom: var(--space-sm)">
+                <a href="login-cliente.html">Acceso clientes</a>
+              </p>
               <a class="auth-back-link" href="index.html">
                 <span class="material-symbols-outlined" style="font-size: 14px" aria-hidden="true">arrow_back</span>
                 Volver al inicio
@@ -175,7 +178,7 @@
         </section>
 
         <footer class="auth-page-footer">
-          <p>© 2026 KitchenServ Industrial. Equipo técnico.</p>
+          <p>© 2026 KitchenServ Industrial. Uso interno.</p>
         </footer>
       </div>
     </main>
@@ -183,6 +186,6 @@
     <script src="js/supabase-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/main.js" defer></script>
-    <script type="module" src="js/registro-tecnico.js"></script>
+    <script type="module" src="js/registro-administrador.js"></script>
   </body>
 </html>

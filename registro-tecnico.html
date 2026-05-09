@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Acceso técnicos | KitchenServ</title>
+    <title>Registro de técnicos | KitchenServ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +24,7 @@
           <img
             class="site-header__logo"
             alt="KitchenServ Logo"
-            src="../../Design/kitchenserv_logo/onlylogo.png"
+            src="Design/kitchenserv_logo/onlylogo.png"
             width="40"
             height="40"
           />
@@ -56,76 +56,114 @@
         <div class="auth-brand">
           <div class="auth-brand__mark" aria-hidden="true">
             <span class="material-symbols-outlined" style="font-size: 2rem; color: var(--color-white)"
-              >engineering</span
+              >handyman</span
             >
           </div>
           <p class="auth-brand__title">KITCHENSERV</p>
           <p class="auth-brand__subtitle">Equipo técnico</p>
         </div>
 
-        <section class="auth-card" aria-labelledby="login-tecnico-titulo">
+        <section class="auth-card" aria-labelledby="registro-tecnico-titulo">
           <div class="auth-card__head">
-            <h1 id="login-tecnico-titulo">Acceso para técnicos</h1>
+            <h1 id="registro-tecnico-titulo">Alta de técnico de campo</h1>
             <p>
-              Consulta servicios asignados, actualiza estados y registra evidencias. Solo personal de campo autorizado.
+              Crea tu cuenta con correo corporativo o el email facilitado por operaciones. Podrás acceder a los servicios
+              que te asignen.
             </p>
           </div>
 
-          <div class="auth-demo" role="note">
-            <h2>Qué sigue</h2>
+          <div class="auth-demo auth-demo--admin" role="note">
+            <h2>Operación</h2>
             <p>
-              Tras iniciar sesión abriremos tu
-              <a href="panel-tecnico.html">panel de trabajo</a>
-              (vista previa hasta conectar el ERP completo).
+              En producción conviene validar altas desde administración o con dominios permitidos. RLS debe limitar cada
+              técnico a sus servicios asignados.
             </p>
           </div>
 
-          <div id="login-tecnico-status" class="registro-status" hidden></div>
+          <div id="registro-tecnico-status" class="registro-status" hidden></div>
 
-          <form id="login-tecnico-form" novalidate>
+          <form id="registro-tecnico-form" novalidate>
             <div class="auth-fields-stack">
               <div class="field field--dense">
-                <label for="email-tecnico">Correo electrónico</label>
+                <label for="nombre-tecnico">Nombre completo</label>
                 <input
-                  type="email"
-                  id="email-tecnico"
-                  name="email"
-                  autocomplete="email"
-                  placeholder="tecnico@kitchenserv.com"
+                  type="text"
+                  id="nombre-tecnico"
+                  name="nombre_completo"
+                  autocomplete="name"
+                  placeholder="Nombre y apellidos"
                   required
                 />
               </div>
               <div class="field field--dense">
-                <label for="password-tecnico">Contraseña</label>
+                <label for="especialidad">Especialidad / línea (opcional)</label>
                 <input
-                  type="password"
-                  id="password-tecnico"
-                  name="password"
-                  autocomplete="current-password"
-                  placeholder="••••••••"
+                  type="text"
+                  id="especialidad"
+                  name="especialidad"
+                  placeholder="Refrigeración, cocción, etc."
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="email-tecnico-reg">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email-tecnico-reg"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="tu.nombre@kitchenserv.com"
                   required
                 />
-                <div class="auth-forgot-row">
-                  <a href="#" id="link-forgot-tecnico">¿Olvidaste tu contraseña?</a>
-                </div>
+              </div>
+              <div class="field field--dense">
+                <label for="tel-tecnico">Teléfono</label>
+                <input type="tel" id="tel-tecnico" name="telefono" autocomplete="tel" placeholder="Incluye LADA" />
+              </div>
+              <div class="field field--dense">
+                <label for="pass-tecnico">Contraseña</label>
+                <input
+                  type="password"
+                  id="pass-tecnico"
+                  name="password"
+                  autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                />
+              </div>
+              <div class="field field--dense">
+                <label for="pass-tecnico-2">Confirmar contraseña</label>
+                <input
+                  type="password"
+                  id="pass-tecnico-2"
+                  name="password_confirm"
+                  autocomplete="new-password"
+                  placeholder="Repite la contraseña"
+                  minlength="8"
+                  required
+                />
               </div>
             </div>
 
+            <div class="checkbox-field">
+              <input type="checkbox" id="acepto-tecnico" name="acepto" required />
+              <label for="acepto-tecnico">
+                Confirmo que soy técnico autorizado y acepto el tratamiento de datos conforme a la
+                <a href="#">política de privacidad</a>.
+              </label>
+            </div>
+
             <div style="margin-top: var(--space-lg)">
-              <button type="submit" class="btn btn--primary-fill" id="btn-login-tecnico-submit">
-                Entrar a campo
+              <button type="submit" class="btn btn--primary-fill" id="btn-registro-tecnico-submit">
+                Solicitar alta
               </button>
             </div>
           </form>
 
           <div class="auth-footer-links">
             <p>
-              ¿Primera vez como técnico?
-              <a href="registro-tecnico.html">Regístrate</a>
-            </p>
-            <p>
-              ¿Cliente?
-              <a href="login-cliente.html">Login de clientes</a>
+              ¿Ya tienes cuenta?
+              <a href="login-tecnico.html">Login técnicos</a>
             </p>
             <div class="auth-footer-links__secondary">
               <a class="auth-back-link" href="index.html">
@@ -145,6 +183,6 @@
     <script src="js/supabase-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/main.js" defer></script>
-    <script type="module" src="js/login-tecnico.js"></script>
+    <script type="module" src="js/registro-tecnico.js"></script>
   </body>
 </html>
