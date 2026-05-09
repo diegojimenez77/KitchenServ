@@ -1,0 +1,51 @@
+# Publica el sitio estático en GitHub Pages.
+#
+# En el repo: Settings → Pages → Build and deployment → Source: "GitHub Actions"
+# (no uses solo "Deploy from branch" con /docs vacía, o verás 404.)
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar carpeta del sitio
+        run: |
+          set -e
+          mkdir -p _site
+          if [ -f .nojekyll ]; then cp .nojekyll _site/; else touch _site/.nojekyll; fi
+          for f in *.html; do [ -f "$f" ] && cp "$f" _site/; done
+          cp -r css js _site/
+          if [ -d Design ]; then cp -r Design _site/; fi
+          if [ -d img ]; then cp -r img _site/; fi
+
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v5
